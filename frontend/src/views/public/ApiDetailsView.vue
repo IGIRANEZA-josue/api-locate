@@ -32,6 +32,7 @@
           </div>
 
           <div class="simple-api-actions">
+            <a href="#api-tester" class="btn btn-secondary">Test this API ↓</a>
             <a :href="api.docs_url" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               Official documentation ↗
             </a>
@@ -40,6 +41,7 @@
             </a>
           </div>
         </article>
+        <ApiTester :api="api" />
       </section>
 
       <template v-else>
@@ -112,6 +114,7 @@
             <p class="details-short">{{ api.short_description }}</p>
 
             <div class="flex-row" style="margin-top: 0.75rem;">
+              <a href="#api-tester" class="btn btn-secondary btn-sm">Test this API ↓</a>
               <a :href="api.docs_url" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 Documentation ↗
               </a>
@@ -187,6 +190,7 @@
       <!-- Two-Column Technical Layout -->
       <div class="details-grid">
         <div class="details-main">
+          <ApiTester :api="api" />
           <!-- Base URL Box -->
           <section class="card" style="margin-bottom: 1.25rem;">
             <div class="flex-between" style="margin-bottom: 0.6rem;">
@@ -488,6 +492,7 @@ import { useToastStore } from '../../stores/toastStore';
 import CollectionModal from '../../components/CollectionModal.vue';
 import ReportApiModal from '../../components/ReportApiModal.vue';
 import AppIcon from '../../components/AppIcon.vue';
+import ApiTester from '../../components/ApiTester.vue';
 import {
   AUTH_LABELS,
   PRICING_LABELS,

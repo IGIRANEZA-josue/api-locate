@@ -1,0 +1,38 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { exampleUrl, parseHeaders, readResponseBody } from '../src/utils/apiTester.js';
+
+test('builds example URLs without dropping base paths', () => {
+  assert.equal(exampleUrl('https://example.com/v1/', '/items?limit=1'), 'https://example.com/v1/items?limit=1');
+  assert.equal(exampleUrl('https://example.com/v1', 'items'), 'https://example.com/v1/items');
+  assert.equal(exampleUrl('https://example.com/v1', 'https://other.example/items'), 'https://other.example/items');
+  assert.equal(exampleUrl('', '/items'), '/items');
+  assert.equal(exampleUrl('https://example.com', ''), 'https://example.com');
+});
+
+test('validates headers as a JSON object of strings', () => {
+  assert.deepEqual(parseHeaders(''), {});
+  assert.equal(parseHeaders('{"Authorization":"Bearer token"}').get('Authorization'), 'Bearer token');
+  for (const value of ['{', 'null', '[]', '{"x": 5}', '{"bad name": "test"}']) {
+    assert.throws(() => parseHeaders(value), /header/i);
+  }
+});
+
+test('reads and limits response bodies, including empty bodies', async () => {
+  assert.deepEqual(await readResponseBody(new Response(null)), { text: '', truncated: false });
+  assert.deepEqual(await readResponseBody(new Response('hello'), 5), { text: 'hello', truncated: false });
+  assert.deepEqual(await readResponseBody(new Response('hello world'), 5), { text: 'hello', truncated: true });
+});
+
+test('REST Countries preview uses the documented v5 demo and correct filters', async () => {
+  const { FREE_API_CATALOG, searchFreeApis } = await import('../src/data/freeApiCatalog.js');
+  const api = FREE_API_CATALOG.find((item) => item.slug === 'rest-countries-api');
+  const endpoint = api.endpoints[0];
+  assert.equal(exampleUrl(api.base_url, endpoint.path), 'https://api.restcountries.com/countries/v5/names.common/Canada');
+  assert.equal(parseHeaders(JSON.stringify(endpoint.demo_headers)).get('authorization'), 'Bearer rc_live_demo');
+  assert.equal(api.auth_type, 'bearer');
+  assert.equal(api.pricing_model, 'freemium');
+  assert.ok(searchFreeApis({ auth_type: 'bearer', pricing: 'freemium' }).includes(api));
+  assert.ok(!searchFreeApis({ auth_type: 'none' }).includes(api));
+  assert.ok(!searchFreeApis({ pricing: 'free' }).includes(api));
+});
