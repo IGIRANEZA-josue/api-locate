@@ -5,7 +5,7 @@
         <span class="eyebrow">API Registry</span>
         <h1 class="page-title" style="margin-top: 0.25rem;">Directory</h1>
         <p class="page-subtitle">
-          <template v-if="isPreviewCatalog">Browse {{ pagination.total }} free public API examples with no-key endpoints.</template>
+          <template v-if="isPreviewCatalog">Browse {{ pagination.total }} free and freemium public API examples.</template>
           <template v-else>Search across {{ pagination.total }} moderated developer APIs using full-text relevance and technical filters.</template>
         </p>
       </div>
@@ -158,7 +158,7 @@
       <!-- Main Results Column -->
       <div class="results-column">
         <div v-if="isPreviewCatalog" class="alert alert-info" role="status">
-          Free API preview · showing public, no-key listings locally until the directory backend is connected.
+          Free API preview · showing public API examples locally until the directory backend is connected.
         </div>
         <!-- Explicitly Separated Sponsored Strip -->
         <div v-if="sponsored.length > 0 && pagination.page === 1" class="sponsored-strip">

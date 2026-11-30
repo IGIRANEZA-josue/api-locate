@@ -1,6 +1,6 @@
 const starterTags = (names) => names.map((name, index) => ({ id: index + 1, name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }));
 
-// Public, no-key APIs used as a clearly-labelled local preview when the API Locate
+// Public APIs and demos used as a clearly-labelled local preview when the API Locate
 // backend has not been configured yet. These entries are never written to a DB.
 export const FREE_API_CATALOG = [
   {
@@ -35,29 +35,30 @@ export const FREE_API_CATALOG = [
     id: -102,
     name: 'REST Countries API',
     slug: 'rest-countries-api',
-    provider_name: 'REST Countries Community',
+    provider_name: 'REST Countries',
     provider_website_url: 'https://restcountries.com',
     category_name: 'Open Data & Education',
     category_slug: 'open-data-education',
-    short_description: 'Look up country names, capitals, currencies, languages, flags, and population from a public REST API.',
-    full_description: 'REST Countries provides country information in JSON, including names, capitals, currencies, languages, flags, and regional metadata. No API key is required. Review the project documentation for current rate limits and field selection.',
-    base_url: 'https://restcountries.com/v3.1',
-    docs_url: 'https://restcountries.com',
+    short_description: 'Look up country names, capitals, currencies, languages, flags, and population.',
+    full_description: 'REST Countries provides country information in JSON. The v5 API requires a bearer key; the provider offers a public demo key for trying a sample response. The older v1–v4 endpoints have been retired.',
+    base_url: 'https://api.restcountries.com/countries/v5',
+    docs_url: 'https://restcountries.com/docs/countries',
     website_url: 'https://restcountries.com',
-    auth_type: 'none',
-    auth_details: 'No API key required.',
-    pricing_model: 'free',
-    pricing_details: 'Free public service. Use responsibly and check the project documentation for limits.',
-    rate_limit_info: 'Community service; avoid excessive request rates.',
+    auth_type: 'bearer',
+    auth_details: 'Bearer API key required. The example uses the provider’s public demo key; sign up for your own key for normal use.',
+    pricing_model: 'freemium',
+    pricing_details: 'A free plan and paid plans are available. See provider documentation for current limits.',
+    rate_limit_info: 'See the provider documentation for current limits.',
     https_supported: 1,
-    cors_supported: 'yes',
+    cors_supported: 'unknown',
     verification_level: 'unverified',
     operational_status: 'unknown',
     source_type: 'preview',
     is_seed_data: 1,
     is_demo: true,
-    tags: starterTags(['countries', 'open-data', 'no-auth', 'free-api']),
-    endpoints: [{ id: 'country-name', http_method: 'GET', path: '/name/rwanda?fields=name,capital,currencies,languages', summary: 'Find country details by name', description: 'Returns matching countries and the requested fields.', auth_required: 0, sample_request: 'GET https://restcountries.com/v3.1/name/rwanda?fields=name,capital,currencies,languages', sample_response: '[{\n  "name": { "common": "Rwanda" },\n  "capital": ["Kigali"],\n  "region": "Africa"\n}]' }]
+    tags: starterTags(['countries', 'open-data', 'free-api']),
+    endpoints: [{ id: 'country-name', http_method: 'GET', path: '/names.common/Canada', summary: 'Try the provider’s country demo', description: 'Uses the provider’s public demo key and returns a sample response. Sign up for a key to query the live dataset.', auth_required: 1, demo_headers: { Authorization: 'Bearer rc_live_demo' }, sample_request: 'GET https://api.restcountries.com/countries/v5/names.common/Canada\nAuthorization: Bearer rc_live_demo' }]
+
   },
   {
     id: -103,
@@ -211,8 +212,8 @@ export function searchFreeApis(filters = {}) {
     const q = String(filters.q || '').trim().toLowerCase();
     const matchesQ = !q || `${api.name} ${api.provider_name} ${api.short_description} ${api.tags.map((tag) => tag.name).join(' ')}`.toLowerCase().includes(q);
     const matchesCategory = !filters.category || filters.category === api.category_slug;
-    const matchesPricing = !filters.pricing || filters.pricing === 'free_or_freemium' || filters.pricing === 'free';
-    const matchesAuth = !filters.auth_type || filters.auth_type === 'none';
+    const matchesPricing = !filters.pricing || (filters.pricing === 'free_or_freemium' ? ['free', 'freemium'].includes(api.pricing_model) : filters.pricing === api.pricing_model);
+    const matchesAuth = !filters.auth_type || filters.auth_type === api.auth_type;
     const matchesProvider = !filters.provider || api.provider_name.toLowerCase().includes(String(filters.provider).toLowerCase());
     const matchesTag = !filters.tag || api.tags.some((tag) => tag.slug === filters.tag);
     return matchesQ && matchesCategory && matchesPricing && matchesAuth && matchesProvider && matchesTag;
