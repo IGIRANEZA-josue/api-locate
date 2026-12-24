@@ -89,6 +89,39 @@ export const FREE_API_CATALOG = [
     endpoints: [{ id: 'sample-post', http_method: 'GET', path: '/posts/1', summary: 'Fetch a sample post', description: 'Returns a fixture post for trying out fetch clients and UI states.', auth_required: 0, sample_request: 'GET https://jsonplaceholder.typicode.com/posts/1', sample_response: '{\n  "userId": 1,\n  "id": 1,\n  "title": "sunt aut facere repellat provident",\n  "body": "quia et suscipit..."\n}' }]
   },
   {
+    id: -107,
+    name: 'NASA Open APIs',
+    slug: 'nasa-open-apis',
+    provider_name: 'NASA',
+    provider_website_url: 'https://www.nasa.gov',
+    category_name: 'Open Data & Education',
+    category_slug: 'open-data-education',
+    short_description: 'Astronomy Picture of the Day, near-Earth asteroids, daily Earth photos from space, and NASA’s image library.',
+    full_description: 'NASA publishes free JSON APIs for space imagery and science data. The api.nasa.gov examples use NASA’s public DEMO_KEY, which is limited to 30 requests per hour and 50 per day per IP address; get your own free key at api.nasa.gov for regular use. Astronomy Picture of the Day and the image library are on separate NASA hosts and need no key. Some Astronomy Picture of the Day images are copyrighted, so check the credit before reusing them.',
+    base_url: 'https://api.nasa.gov',
+    docs_url: 'https://api.nasa.gov',
+    website_url: 'https://www.nasa.gov',
+    auth_type: 'api_key',
+    auth_details: 'Pass a free key in the api_key query parameter. The examples use NASA’s public DEMO_KEY.',
+    pricing_model: 'free',
+    pricing_details: 'Free. Registering for a personal key raises the request limits.',
+    rate_limit_info: 'Default 1,000 requests/hour with a personal key; DEMO_KEY allows 30/hour and 50/day per IP address.',
+    https_supported: 1,
+    cors_supported: 'yes',
+    verification_level: 'unverified',
+    operational_status: 'unknown',
+    source_type: 'preview',
+    is_seed_data: 1,
+    is_demo: true,
+    tags: starterTags(['space', 'open-data', 'education', 'free-api']),
+    endpoints: [
+      { id: 'nasa-apod', http_method: 'GET', path: 'https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1', summary: 'Get the latest Astronomy Picture of the Day', description: 'Returns a one-item list. The image file is in hdurl; url is the article page. Replaces the retired api.nasa.gov/planetary/apod endpoint.', auth_required: 0, sample_request: 'GET https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1', sample_response: '[{\n  "date": "2026-12-23",\n  "title": "The Missing Corpse in SNR G156.2+5.7",\n  "media_type": "image",\n  "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SNR_G1562_57.png"\n}]' },
+      { id: 'nasa-neo-feed', http_method: 'GET', path: '/neo/rest/v1/feed?start_date=2026-12-23&end_date=2026-12-23&api_key=DEMO_KEY', summary: 'List asteroids passing near Earth', description: 'Returns close approaches by date. The date range can span up to 7 days.', auth_required: 1, sample_request: 'GET https://api.nasa.gov/neo/rest/v1/feed?start_date=2026-12-23&end_date=2026-12-23&api_key=DEMO_KEY', sample_response: '{\n  "element_count": 8,\n  "near_earth_objects": { "2026-12-23": [{ "name": "208023 (1999 AQ10)", "is_potentially_hazardous_asteroid": true }] }\n}' },
+      { id: 'nasa-epic', http_method: 'GET', path: '/EPIC/api/natural?api_key=DEMO_KEY', summary: 'Get the latest full-disc photos of Earth', description: 'Returns metadata for the most recent natural-colour images from the EPIC camera on the DSCOVR spacecraft.', auth_required: 1, sample_request: 'GET https://api.nasa.gov/EPIC/api/natural?api_key=DEMO_KEY', sample_response: '[{\n  "image": "epic_1b_20261221005515",\n  "date": "2026-12-21 00:50:27",\n  "centroid_coordinates": { "lat": -29.055176, "lon": 170.148926 }\n}]' },
+      { id: 'nasa-image-search', http_method: 'GET', path: 'https://images-api.nasa.gov/search?q=artemis&media_type=image&page_size=3', summary: 'Search the NASA image library', description: 'Searches the NASA Image and Video Library.', auth_required: 0, sample_request: 'GET https://images-api.nasa.gov/search?q=artemis&media_type=image&page_size=3', sample_response: '{\n  "collection": { "items": [{ "data": [{ "title": "Artemis Logo RGB", "center": "HQ", "media_type": "image" }] }] }\n}' }
+    ]
+  },
+  {
     id: -104,
     name: 'PokeAPI',
     slug: 'pokeapi',
@@ -190,7 +223,8 @@ const FREE_API_ALIASES = {
   'rest-countries': 'rest-countries-api',
   jsonplaceholder: 'jsonplaceholder-api',
   'exchange-rates-api': 'frankfurter-exchange-rates-api',
-  'open-library': 'open-library-books-api'
+  'open-library': 'open-library-books-api',
+  nasa: 'nasa-open-apis'
 };
 
 const clickedApiCache = new Map();
