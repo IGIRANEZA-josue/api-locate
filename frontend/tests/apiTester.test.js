@@ -54,3 +54,18 @@ test('NASA preview is searchable and avoids retired endpoints', async () => {
     assert.doesNotThrow(() => JSON.parse(endpoint.sample_response));
   }
 });
+
+test('Simple Blog API preview is searchable and opens on a public read', async () => {
+  const { FREE_API_CATALOG, findFreeApi, searchFreeApis } = await import('../src/data/freeApiCatalog.js');
+  const api = findFreeApi('simple-blog-api-demo');
+  assert.ok(searchFreeApis({ q: 'blog', auth_type: 'bearer', pricing: 'free' }).includes(api));
+  assert.equal(new Set(FREE_API_CATALOG.map((item) => item.id)).size, FREE_API_CATALOG.length);
+  // A database listing submitted under the API's own name must not be hidden by this preview.
+  assert.equal(findFreeApi('simple-blog-api'), null);
+
+  // The tester preselects the first endpoint, so it must be safe and need no login.
+  const [first] = api.endpoints;
+  assert.equal(first.http_method, 'GET');
+  assert.equal(first.auth_required, 0);
+  assert.equal(exampleUrl(api.base_url, first.path), 'https://type-script-v9s7.onrender.com/api/blogs');
+});

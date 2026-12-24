@@ -4,6 +4,42 @@ const starterTags = (names) => names.map((name, index) => ({ id: index + 1, name
 // backend has not been configured yet. These entries are never written to a DB.
 export const FREE_API_CATALOG = [
   {
+    id: -108,
+    name: 'Simple Blog API',
+    slug: 'simple-blog-api-demo',
+    provider_name: 'IGIRANEZA-josue',
+    provider_website_url: 'https://github.com/IGIRANEZA-josue/type-script',
+    category_name: 'Developer Tools & Utilities',
+    category_slug: 'developer-tools',
+    short_description: 'A small REST API for practising CRUD and JWT login with blog posts and user accounts.',
+    full_description: 'Read blog posts without logging in, or register to create, update, and delete your own.\n\nTo write posts, send a JSON body with name, email, and password to /api/auth/register (or email and password to /api/auth/login) using the header Content-Type: application/json. Then send the returned token as Authorization: Bearer YOUR_TOKEN. Tokens last 7 days.\n\nBlog responses publicly include the author’s name and email address, so register with test details.',
+    base_url: 'https://type-script-v9s7.onrender.com',
+    docs_url: 'https://type-script-v9s7.onrender.com/docs',
+    website_url: 'https://github.com/IGIRANEZA-josue/type-script',
+    auth_type: 'bearer',
+    auth_details: 'Reading posts needs no login. Creating, updating, and deleting posts needs a bearer token from register or login.',
+    pricing_model: 'free',
+    pricing_details: 'Free demo service.',
+    rate_limit_info: 'No published rate limit. Intended for demos and learning.',
+    https_supported: 1,
+    cors_supported: 'yes',
+    verification_level: 'unverified',
+    operational_status: 'unknown',
+    source_type: 'preview',
+    is_seed_data: 1,
+    is_demo: true,
+    tags: starterTags(['blog', 'crud', 'rest', 'jwt', 'free-api']),
+    endpoints: [
+      { id: 'blog-list', http_method: 'GET', path: '/api/blogs', summary: 'List all blogs', description: 'Returns every post, newest first.', auth_required: 0, sample_request: 'GET https://type-script-v9s7.onrender.com/api/blogs', sample_response: '[{\n  "_id": "BLOG_ID",\n  "title": "my first blog",\n  "content": "this is my first blog",\n  "author": { "_id": "USER_ID", "name": "Test User", "email": "test@example.com" },\n  "createdAt": "2026-12-17T08:58:50.351Z"\n}]' },
+      { id: 'blog-get', http_method: 'GET', path: '/api/blogs/{id}', summary: 'Get a blog by ID', description: 'Replace {id} with an _id from the blog list.', auth_required: 0, sample_request: 'GET https://type-script-v9s7.onrender.com/api/blogs/{id}' },
+      { id: 'blog-register', http_method: 'POST', path: '/api/auth/register', summary: 'Register a new user', description: 'Creates an account and returns a token.', auth_required: 0, sample_request: '{\n  "name": "Test User",\n  "email": "test@example.com",\n  "password": "YOUR_PASSWORD"\n}', sample_response: '{\n  "token": "YOUR_TOKEN",\n  "user": { "id": "USER_ID", "name": "Test User", "email": "test@example.com" }\n}' },
+      { id: 'blog-login', http_method: 'POST', path: '/api/auth/login', summary: 'Log in', description: 'Returns a token for an existing account.', auth_required: 0, sample_request: '{\n  "email": "test@example.com",\n  "password": "YOUR_PASSWORD"\n}', sample_response: '{\n  "token": "YOUR_TOKEN",\n  "user": { "id": "USER_ID", "name": "Test User", "email": "test@example.com" }\n}' },
+      { id: 'blog-create', http_method: 'POST', path: '/api/blogs', summary: 'Create a blog', description: 'Requires title and content. Use multipart/form-data to include an image.', auth_required: 1, sample_request: '{\n  "title": "My post",\n  "content": "Hello from API Locate"\n}' },
+      { id: 'blog-update', http_method: 'PUT', path: '/api/blogs/{id}', summary: 'Update your blog', description: 'Only the author can update a post.', auth_required: 1, sample_request: '{\n  "title": "Updated blog title"\n}' },
+      { id: 'blog-delete', http_method: 'DELETE', path: '/api/blogs/{id}', summary: 'Delete your blog', description: 'Only the author can delete a post.', auth_required: 1, sample_request: 'DELETE https://type-script-v9s7.onrender.com/api/blogs/{id}', sample_response: '{\n  "message": "Blog deleted successfully"\n}' }
+    ]
+  },
+  {
     id: -101,
     name: 'Open-Meteo Weather API',
     slug: 'open-meteo-weather-api',
