@@ -475,7 +475,7 @@ async function seedDevelopmentData() {
       {
         name: 'NASA Open Science & Astronomy APIs',
         slug: 'nasa-open-science-astronomy-apis',
-        short_description: 'Astronomy Picture of the Day, Mars Rover imagery, Near-Earth asteroid tracking, and Earth observation.',
+        short_description: 'Astronomy Picture of the Day, near-Earth asteroid tracking, daily full-disc Earth photos, and the NASA image library.',
         full_description: 'NASA Open APIs make space exploration telemetry, planetary imagery, and orbital datasets freely accessible to students, educators, and software developers.',
         category_slug: 'open-data-education',
         provider_name: 'NASA',
@@ -486,8 +486,8 @@ async function seedDevelopmentData() {
         auth_type: 'api_key',
         auth_details: 'Query param api_key=DEMO_KEY or free registered key.',
         pricing_model: 'free',
-        pricing_details: '100% free public domain data.',
-        rate_limit_info: '1,000 requests/hour with free key; 30/hour with DEMO_KEY.',
+        pricing_details: 'Free. Some Astronomy Picture of the Day images are copyrighted; check the credit before reuse.',
+        rate_limit_info: '1,000 requests/hour with free key; 30/hour and 50/day per IP with DEMO_KEY.',
         https_supported: 1,
         cors_supported: 'yes',
         source_type: 'admin',
@@ -497,17 +497,26 @@ async function seedDevelopmentData() {
         submitted_by: userIds.admin,
         owner_user_id: userIds.admin,
         provider_profile_id: null,
-        features: { sdks: ['Community JS/Python'], cors: true, public_domain: true },
+        features: { sdks: ['Community JS/Python'], cors: true },
         tags: ['space', 'education', 'free-api', 'open-data'],
         endpoints: [
           {
             http_method: 'GET',
-            path: '/planetary/apod',
-            summary: 'Retrieve the Astronomy Picture of the Day',
-            description: 'Returns daily space photograph URL, HD image, and astronomer explanation.',
+            path: 'https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1',
+            summary: 'Retrieve the latest Astronomy Picture of the Day',
+            description: 'Returns a one-item list with the image file (hdurl), article page (url), and explanation. Replaces the retired /planetary/apod endpoint.',
+            auth_required: 0,
+            sample_request: 'GET https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1',
+            sample_response: '[{\n  "date": "2026-12-23",\n  "title": "The Missing Corpse in SNR G156.2+5.7",\n  "media_type": "image",\n  "hdurl": "https://assets.science.nasa.gov/..."\n}]'
+          },
+          {
+            http_method: 'GET',
+            path: '/neo/rest/v1/feed?start_date=2026-12-23&end_date=2026-12-23&api_key=DEMO_KEY',
+            summary: 'List asteroids passing near Earth',
+            description: 'Returns close approaches by date. The date range can span up to 7 days.',
             auth_required: 1,
-            sample_request: 'GET https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY',
-            sample_response: '{\n  "title": "Pillars of Creation",\n  "media_type": "image",\n  "url": "https://apod.nasa.gov/..."\n}'
+            sample_request: 'GET https://api.nasa.gov/neo/rest/v1/feed?start_date=2026-12-23&end_date=2026-12-23&api_key=DEMO_KEY',
+            sample_response: '{\n  "element_count": 8,\n  "near_earth_objects": { "2026-12-23": [{ "name": "208023 (1999 AQ10)" }] }\n}'
           }
         ]
       },

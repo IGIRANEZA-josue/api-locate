@@ -36,3 +36,21 @@ test('REST Countries preview uses the documented v5 demo and correct filters', a
   assert.ok(!searchFreeApis({ auth_type: 'none' }).includes(api));
   assert.ok(!searchFreeApis({ pricing: 'free' }).includes(api));
 });
+
+test('NASA preview is searchable and avoids retired endpoints', async () => {
+  const { FREE_API_CATALOG, findFreeApi, searchFreeApis } = await import('../src/data/freeApiCatalog.js');
+  const api = findFreeApi('nasa-open-apis');
+  assert.ok(searchFreeApis({ q: 'nasa' }).includes(api));
+  assert.ok(searchFreeApis({ q: 'space', auth_type: 'api_key', pricing: 'free' }).includes(api));
+  assert.equal(new Set(FREE_API_CATALOG.map((item) => item.id)).size, FREE_API_CATALOG.length);
+  // The seeded database listing must load from the backend, not from this preview.
+  assert.equal(findFreeApi('nasa-open-science-astronomy-apis'), null);
+
+  for (const endpoint of api.endpoints) {
+    const url = new URL(exampleUrl(api.base_url, endpoint.path));
+    assert.equal(endpoint.sample_request, `GET ${url.href}`);
+    assert.doesNotMatch(url.pathname, /planetary\/apod|mars-photos/);
+    assert.equal(url.searchParams.get('api_key'), url.hostname === 'api.nasa.gov' ? 'DEMO_KEY' : null);
+    assert.doesNotThrow(() => JSON.parse(endpoint.sample_response));
+  }
+});
